@@ -63,7 +63,6 @@ headers = ['Event', 'Year', 'Game Number', 'White Player', 'White ACPL', 'White 
 
 events = os.listdir('./analysed_pgns')
 for event in events:
-    # print(event)
     with open(f'analysed_pgns/{event}') as f:
         event_outputs = pgnProcess(f, event)
     for output in event_outputs:

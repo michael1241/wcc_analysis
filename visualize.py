@@ -36,6 +36,10 @@ def strRgb(mag, cmin, cmax):
 
 df = pd.read_csv('analysis.csv')
 
+first_n_games = 0 # set 0 for all games
+if first_n_games:
+    df = df.query(f"`Game Number` <= {first_n_games}")
+
 # Output 1: Pretty print table of games by combined ACPL
 # Cols = Year, Game #, White, Black, Comb. ACPl
 cols_to_get = [1, 2, 3, 6, 9]
@@ -43,7 +47,6 @@ pretty_df = df[df.columns[cols_to_get]]
 #print(pretty_df.sort_values('Combined ACPL', ascending=True))
 
 # Output 2: Match ACPL violin plots vs. time
-
 
 def unweighted_combined_acpls(df):
     df_copy = df.copy()
@@ -95,8 +98,15 @@ print(df)
 axes.set_ylim(0, 150)
 sns.boxplot(x='Year', y='Combined ACPL', data=df, ax=axes, hue="WC", palette=palette, dodge=False)
 axes.set_title('Combined ACPL by WC Year')
+if first_n_games:
+    axes.set_title(f'Combined ACPL by WC Year (first {first_n_games} games)')
 axes.set_xticklabels(axes.get_xticklabels(), rotation=60)
-plt.savefig('boxplot_color_champ.png')
+axes.legend(fontsize=9)
+if first_n_games:
+    plt.savefig(f'boxplot_color_champ (first {first_n_games} games).png')
+else:
+    plt.savefig('boxplot_color_champ.png')
+
 plt.show()
 plt.cla()
 """

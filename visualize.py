@@ -101,7 +101,7 @@ axes.set_title('Combined ACPL by WC Year')
 if first_n_games:
     axes.set_title(f'Combined ACPL by WC Year (first {first_n_games} games)')
 axes.set_xticklabels(axes.get_xticklabels(), rotation=60)
-axes.legend(fontsize=9)
+axes.legend(fontsize=9, ncols=2)
 if first_n_games:
     plt.savefig(f'boxplot_color_champ (first {first_n_games} games).png')
 else:
